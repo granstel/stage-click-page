@@ -5,11 +5,36 @@ const peaks = [
   1, 2, 1, 3, 2, 5, 4, 2, 6, 9, 5, 8, 4, 11, 7, 5, 10, 16, 7, 11, 21, 31, 17, 26, 12, 8, 19, 10, 5, 8, 4, 7,
   16, 11, 28, 21, 12, 9, 5, 12, 22, 18, 38, 27, 19, 11, 21, 10, 6, 3, 8, 5, 2, 5, 1, 3, 1,
 ];
-for (const height of [...peaks, ...peaks.reverse()]) {
-  const bar = document.createElement('i');
-  bar.style.height = height * 0.64 + '%';
-  wave.append(bar);
+const bars = [...peaks, ...peaks.reverse()];
+
+// Draw once at the physical pixel grid. Only the whole waveform scales vertically.
+function drawWave() {
+  const scale = window.devicePixelRatio || 1;
+  const { left, right } = wave.getBoundingClientRect();
+  const width = Math.round(right * scale) - Math.round(left * scale);
+  const height = Math.round(wave.clientHeight * scale);
+  if (!width || !height || (wave.width === width && wave.height === height)) return;
+  wave.width = width;
+  wave.height = height;
+  const ctx = wave.getContext('2d');
+  if (!ctx) return;
+  const spacing = width / bars.length;
+  const stroke = Math.max(1, Math.min(Math.round(3 * scale), Math.floor(spacing * 0.55)));
+  ctx.fillStyle = getComputedStyle(wave).getPropertyValue('--accent').trim();
+  ctx.shadowColor = '#ff965277';
+  ctx.shadowBlur = 10 * scale;
+  ctx.beginPath();
+  bars.forEach((value, i) => {
+    const x = Math.round((i + 0.5) * spacing - stroke / 2);
+    const h = Math.max(stroke, Math.round(height * value / 46));
+    const y = Math.round((height - h) / 2);
+    ctx.roundRect(x, y, stroke, h, stroke / 2);
+  });
+  ctx.fill();
 }
+
+new ResizeObserver(drawWave).observe(wave);
+window.addEventListener('resize', drawWave);
 
 // Local previews use the same signed file as the public release.
 if (location.protocol === 'file:') {
