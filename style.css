@@ -446,7 +446,12 @@ li {
   scroll-snap-stop: always;
   min-width: 0;
 }
-.track img {
+.stage .device > img {
+  border-radius: 11% / 6.2%;
+  box-shadow: 0 0 0 7px #050506;
+  pointer-events: none;
+}
+.device img {
   display: block;
   width: 100%;
   height: auto;
@@ -612,19 +617,6 @@ footer .brand svg {
   width: 22px;
   height: 25px;
 }
-@media (min-width: 48rem) {
-  .hero .controls {
-    position: absolute;
-    bottom: -82px;
-    z-index: 1;
-  }
-  .hero {
-    margin-bottom: 3.75rem;
-  }
-  .hero .controls {
-    grid-row: auto;
-  }
-}
 @media (max-width: 65rem) {
   .wrap {
     width: 91%;
@@ -706,7 +698,7 @@ footer .brand svg {
   }
   .hero {
     grid-template-columns: 100%;
-    padding: 2.6rem 0 2.25rem;
+    padding: 2.6rem 0 3.75rem;
     gap: 3.75rem;
   }
   h1 {
@@ -744,7 +736,6 @@ footer .brand svg {
   }
   .dial {
     width: 119%;
-    bottom: 4.8rem;
   }
   .wave {
     mask: none;
