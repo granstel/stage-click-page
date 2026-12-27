@@ -416,7 +416,7 @@ li {
   position: relative;
   padding-block: 4.5% 9%;
   border-radius: 5.4% / 2.85%;
-  background: linear-gradient(#303030 0 4%, #0b0a0c 4%);
+  background: linear-gradient(var(--bg) 0 92%, #0b0a0c 92%);
   box-shadow: 0 0 0 7px #050506;
 }
 .glass::before,
@@ -452,7 +452,7 @@ li {
   scrollbar-width: none;
   cursor: grab;
   user-select: none;
-  background: var(--bg);
+  background: transparent;
 }
 .device:has(:focus-visible),
 .track:focus-visible {
@@ -476,6 +476,10 @@ li {
   width: 100%;
   height: auto;
   aspect-ratio: 9/16;
+}
+/* Hide the Android status bar without cropping the full-screen practice sheet. */
+.device img:not(.full-screen) {
+  clip-path: inset(3.25% 0 0);
 }
 .track.swipe {
   touch-action: pan-y pinch-zoom;
