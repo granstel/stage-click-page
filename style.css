@@ -539,8 +539,8 @@ li {
 .choices {
   grid-column: 2;
 }
-.choice {
-  border-bottom: 1px solid var(--line);
+.choice + .choice {
+  border-top: 1px solid var(--line);
 }
 .choice button {
   display: flex;
@@ -763,6 +763,9 @@ footer .brand svg {
     grid-template-rows: auto;
     gap: 1.65rem;
     padding: 3.4rem 0;
+  }
+  .tour {
+    padding-bottom: 0;
   }
   .tour h2,
   .tour .carousel,
