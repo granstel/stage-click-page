@@ -429,7 +429,7 @@ li {
   pointer-events: none;
 }
 .glass::before {
-  top: 3%;
+  top: 1.7%;
   z-index: 1;
   width: 3.1%;
   aspect-ratio: 1;
@@ -437,7 +437,7 @@ li {
   box-shadow: 0 0 0 1px #17161a;
 }
 .glass::after {
-  top: 97.7%;
+  top: 97%;
   width: 32%;
   height: 0.65%;
   background: #e4dfe2;
@@ -480,6 +480,7 @@ li {
 /* Hide the Android status bar without cropping the full-screen practice sheet. */
 .device img:not(.full-screen) {
   clip-path: inset(3.25% 0 0);
+  translate: 0 -3.25%;
 }
 .track.swipe {
   touch-action: pan-y pinch-zoom;
