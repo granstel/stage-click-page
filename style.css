@@ -283,10 +283,10 @@ em {
   opacity: 0.78;
 }
 .device {
-  width: 52%;
+  width: 54%;
   position: relative;
   transform: perspective(1400px) rotateY(-12deg) rotateZ(9deg);
-  border-radius: 14% / 8%;
+  border-radius: 8% / 4.1%;
   padding: 1.85%;
   background: #050505;
   box-shadow:
@@ -418,6 +418,37 @@ li {
   width: 100%;
   position: relative;
 }
+/* Keep the 9:16 images intact between the camera and gesture area. */
+.glass {
+  position: relative;
+  padding-block: 4.5% 9%;
+  border-radius: 5.4% / 2.85%;
+  background: linear-gradient(#303030 0 4%, #0b0a0c 4%);
+  box-shadow: 0 0 0 7px #050506;
+}
+.glass::before,
+.glass::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.glass::before {
+  top: 3%;
+  z-index: 1;
+  width: 3.1%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 54% 40%, #343450, #050506 38%);
+  box-shadow: 0 0 0 1px #17161a;
+}
+.glass::after {
+  top: 97.7%;
+  width: 32%;
+  height: 0.65%;
+  background: #e4dfe2;
+}
 .track {
   display: flex;
   position: relative;
@@ -426,8 +457,6 @@ li {
   overscroll-behavior-x: contain;
   touch-action: manipulation;
   scrollbar-width: none;
-  border-radius: 11% / 6.2%;
-  box-shadow: 0 0 0 7px #050506;
   cursor: grab;
   user-select: none;
   background: var(--bg);
@@ -446,9 +475,7 @@ li {
   scroll-snap-stop: always;
   min-width: 0;
 }
-.stage .device > img {
-  border-radius: 11% / 6.2%;
-  box-shadow: 0 0 0 7px #050506;
+.stage .device img {
   pointer-events: none;
 }
 .device img {
