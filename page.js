@@ -135,26 +135,54 @@ function enableCarousel(root) {
     { passive: true },
   );
 
-  // Touch and trackpad gestures use native scroll snap. Only a mouse needs drag handling.
+  // Keep the entire drag, including a fast flick, between the two neighbors.
+  const clampIndex = (i) => Math.max(0, Math.min(slides.length - 1, i));
+  track.classList.add('swipe');
   track.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0 || drag) return;
+    const index = pending?.index ?? nearest();
     pending = undefined;
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    drag = { x: event.clientX, left: track.scrollLeft, index: nearest() };
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, index, start: event.timeStamp };
     track.setPointerCapture(event.pointerId);
     track.classList.add('dragging');
+    track.scrollLeft = slides[index].offsetLeft;
   });
   track.addEventListener('pointermove', (event) => {
-    if (drag) track.scrollLeft = drag.left + drag.x - event.clientX;
+    if (drag?.id !== event.pointerId) return;
+    const dx = drag.x - event.clientX;
+    if (Math.abs(dx) <= Math.abs(event.clientY - drag.y)) return;
+    const width = track.clientWidth;
+    track.scrollLeft = slides[drag.index].offsetLeft + Math.max(-width, Math.min(width, dx));
   });
-  track.addEventListener('lostpointercapture', () => {
-    if (!drag) return;
-    const distance = track.scrollLeft - drag.left;
-    const target =
-      Math.abs(distance) > track.clientWidth * 0.17 ? drag.index + Math.sign(distance) : drag.index;
+  function finishDrag(event) {
+    if (drag?.id !== event.pointerId) return;
+    const dx = drag.x - event.clientX;
+    const dy = drag.y - event.clientY;
+    const threshold = event.timeStamp - drag.start < 250 ? 18 : track.clientWidth * 0.17;
+    const swipe = event.type === 'pointerup' && Math.abs(dx) > Math.max(threshold, Math.abs(dy));
+    const target = clampIndex(drag.index + (swipe ? Math.sign(dx) : 0));
     drag = undefined;
     track.classList.remove('dragging');
-    go(Math.max(0, Math.min(slides.length - 1, target)));
-  });
+    go(target);
+  }
+  track.addEventListener('pointerup', finishDrag);
+  track.addEventListener('pointercancel', finishDrag);
+  track.addEventListener('lostpointercapture', finishDrag);
+
+  // A trackpad sends a stream of wheel events, including its momentum tail.
+  let wheelDistance = 0;
+  let wheelEnd;
+  track.addEventListener('wheel', (event) => {
+    if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    clearTimeout(wheelEnd);
+    wheelEnd = setTimeout(() => { wheelDistance = 0; }, 180);
+    if (drag || Math.abs(wheelDistance) >= 16) return;
+    wheelDistance += event.deltaX * (event.deltaMode === 0 ? 1 : 16);
+    if (Math.abs(wheelDistance) >= 16) {
+      go(clampIndex((pending?.index ?? nearest()) + Math.sign(wheelDistance)));
+    }
+  }, { passive: false });
   controls.hidden = false;
   settle();
 }

@@ -477,6 +477,9 @@ li {
   height: auto;
   aspect-ratio: 9/16;
 }
+.track.swipe {
+  touch-action: pan-y pinch-zoom;
+}
 .track.dragging {
   scroll-snap-type: none;
   scroll-behavior: auto;
