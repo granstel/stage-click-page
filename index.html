@@ -137,5 +137,35 @@
     </section>
   </main>
   <footer class="wrap"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Stage click</a><a href="#top">Наверх ↑</a></footer>
+  <script>
+    // The landing page and APK links work even if the analytics host never responds.
+    if (location.origin === 'https://stageclick.granstel.ru') {
+      window.addEventListener('load', () => {
+        function startMetrika() {
+          if (window.ym) return;
+          const id = 116014892;
+          const ym = window.ym = function () {
+            (ym.a = ym.a || []).push(arguments);
+          };
+          ym.l = Date.now();
+          ym(id, 'init', {
+            webvisor: true,
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true,
+          });
+
+          const tag = document.createElement('script');
+          tag.async = true;
+          tag.fetchPriority = 'low';
+          tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
+          document.head.append(tag);
+        }
+
+        if (window.requestIdleCallback) window.requestIdleCallback(startMetrika, { timeout: 1500 });
+        else setTimeout(startMetrika, 0);
+      }, { once: true });
+    }
+  </script>
 </body>
 </html>
