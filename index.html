@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151316">
+  <title>Stage click — метроном для репетиций и сцены</title>
+  <meta name="description" content="Офлайн-метроном для Android. Соберите сет, настройте смены темпа по тактам и прикрепите к песням шпаргалки. Stage click для Android">
+  <link rel="canonical" href="https://stageclick.granstel.ru/">
+  <link rel="preload" href="assets/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/icon-512.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo" viewBox="0 0 32 34"><path fill="currentColor" fill-rule="evenodd" d="M10.67 0h10.66l2.65 8.5.5-1.04 3.26 1.59-2.2 4.44L32 34H0L10.67 0Zm3.1 4.25-7.9 25.5h20.26L22.8 19.1l-4.63 8.2-3.24-1.6L21 14.1l-2.84-9.85Z"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="android" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 18a11 11 0 0 1 5.36-9L4.4 5.6a.65.65 0 1 1 1.12-.65l2 3.46a11.5 11.5 0 0 1 8.96 0l2-3.46a.65.65 0 1 1 1.12.65L17.64 9A11 11 0 0 1 23 18ZM7 15a1 1 0 1 0 0-2 1 1 0 1 0 0 2Zm10 0a1 1 0 1 0 0-2 1 1 0 1 0 0 2Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <a class="skip" href="#install">К установке</a>
+  <header class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Stage click</a>
+    <nav aria-label="Навигация по странице">
+      <a href="#features">Возможности</a>
+      <a href="#screens">Экраны</a>
+      <a href="#install">Установка</a>
+    </nav>
+    <a class="mini" href="#install"><svg class="icon" aria-hidden="true"><use href="#android"/></svg>Для Android</a>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline">Метроном<br>для репетиций<br><em>и сцены</em></h1>
+        <p>Соберите сет, задайте смены темпа по&nbsp;тактам и держите шпаргалки перед глазами во&nbsp;время игры</p>
+        <div class="actions">
+          <a class="primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#android"/></svg>Для Android</a>
+          <a href="#screens" class="explore">Экраны приложения <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="meta"><svg class="icon" aria-hidden="true"><use href="#android"/></svg> Android 8.0+ <i></i> 64 бита</div>
+      </div>
+      <div class="stage">
+        <div class="dial" aria-hidden="true">
+          <div class="marks"></div>
+          <div class="wave"></div>
+        </div>
+        <div class="carousel" role="region" aria-roledescription="карусель" aria-label="Обзор Stage click">
+          <div class="controls" hidden>
+            <button type="button" data-step="-1" aria-label="Предыдущий экран"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <div class="markers"></div>
+            <button type="button" data-step="1" aria-label="Следующий экран"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="device">
+            <div class="track" tabindex="0" role="group" aria-label="Снимки экранов Stage click">
+              <div role="group" aria-roledescription="экран" aria-label="1 из 5. Метроном" data-name="Метроном">
+                <img src="assets/01-metronome.png" alt="Темп 120 BPM, размер 4/4 и настройки дробления долей" width="1080" height="1920" draggable="false" fetchpriority="high">
+              </div>
+              <div role="group" aria-roledescription="экран" aria-label="2 из 5. Песни" data-name="Песни">
+                <img src="assets/songs.png" alt="Библиотека с поиском по названию, темпом и размером каждой песни" width="1080" height="1920" draggable="false" loading="lazy" fetchpriority="low">
+              </div>
+              <div role="group" aria-roledescription="экран" aria-label="3 из 5. Сеты" data-name="Сеты">
+                <img src="assets/02-setlist.png" alt="Четыре песни в сете «Вечерняя репетиция»" width="1080" height="1920" draggable="false" loading="lazy" fetchpriority="low">
+              </div>
+              <div role="group" aria-roledescription="экран" aria-label="4 из 5. Секции песни" data-name="Секции песни">
+                <img src="assets/04-tempo-sections.png" alt="Секции с темпом и количеством тактов" width="1080" height="1920" draggable="false" loading="lazy" fetchpriority="low">
+              </div>
+              <div role="group" aria-roledescription="экран" aria-label="5 из 5. Шпаргалка" data-name="Шпаргалка">
+                <img src="assets/03-practice-sheet.png" alt="Шпаргалка с ритмом и управлением кликом" width="1080" height="1920" draggable="false" loading="lazy" fetchpriority="low">
+              </div>
+            </div>
+          </div>
+          <span class="sr" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+    <section id="features" class="wrap highlights" aria-label="Возможности">
+      <article>
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h4l4-11 6 22 4-16 3 5h5"/></svg>
+        <h2>30–300 BPM</h2><p>Задайте темп вручную или отбейте его пальцем</p>
+      </article>
+      <article>
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h17M4 14h12M4 21h7m12 1V10l5-1"/><ellipse cx="19" cy="23" rx="4" ry="3.5"/></svg>
+        <h2>Сеты</h2><p>Сохраните темп и размер для каждой песни в сете</p>
+      </article>
+      <article>
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23v-7m6 7V7m6 16V12m6 11V5m6 18V10M4 28h24"/></svg>
+        <h2>Смены темпа</h2><p>Укажите длину секций в тактах. Клик сам сменит темп</p>
+      </article>
+      <article>
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4l24 24M2 12a21 21 0 0 1 5.6-3.4M13 7a21 21 0 0 1 17 5M6.5 17a14.5 14.5 0 0 1 6-3.3M19 13.4a15 15 0 0 1 6.5 3.6M11 22a8 8 0 0 1 9-1M16 27h.1"/></svg>
+        <h2>Работа офлайн</h2><p>Играйте без интернета, даже с заблокированным экраном</p>
+      </article>
+    </section>
+    <section id="screens" class="wrap tour" aria-labelledby="screens-title">
+      <h2 id="screens-title">Экраны приложения</h2>
+      <div class="carousel" role="region" aria-roledescription="карусель" aria-label="Подробный обзор Stage click">
+          <div class="controls" hidden>
+            <button type="button" data-step="-1" aria-label="Предыдущий экран"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <div class="markers"></div>
+            <button type="button" data-step="1" aria-label="Следующий экран"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="device">
+            <div class="track" tabindex="0" role="group" aria-label="Снимки экранов Stage click">
+              <div role="group" aria-roledescription="экран" aria-label="1 из 5. Метроном" data-name="Метроном">
+                <img src="assets/01-metronome.png" alt="Темп 120 BPM, размер 4/4 и настройки дробления долей" width="1080" height="1920" draggable="false" loading="lazy">
+              </div>
+              <div role="group" aria-roledescription="экран" aria-label="2 из 5. Песни" data-name="Песни">
+                <img src="assets/songs.png" alt="Библиотека с поиском по названию, темпом и размером каждой песни" width="1080" height="1920" draggable="false" loading="lazy">
+              </div>
+              <div role="group" aria-roledescription="экран" aria-label="3 из 5. Сеты" data-name="Сеты">
+                <img src="assets/02-setlist.png" alt="Четыре песни в сете «Вечерняя репетиция»" width="1080" height="1920" draggable="false" loading="lazy">
+              </div>
+              <div role="group" aria-roledescription="экран" aria-label="4 из 5. Секции песни" data-name="Секции песни">
+                <img src="assets/04-tempo-sections.png" alt="Секции с темпом и количеством тактов" width="1080" height="1920" draggable="false" loading="lazy">
+              </div>
+              <div role="group" aria-roledescription="экран" aria-label="5 из 5. Шпаргалка" data-name="Шпаргалка">
+                <img src="assets/03-practice-sheet.png" alt="Шпаргалка с ритмом и управлением кликом" width="1080" height="1920" draggable="false" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <span class="sr" role="status" aria-live="polite"></span>
+        </div>
+      <div class="choices">
+        <div class="choice">
+          <h3><button type="button" disabled>Метроном</button></h3>
+          <p>Отбейте темп пальцем или поверните регулятор. Выберите размер, дробление долей и акценты. Для своего звука клика загрузите WAV-файл</p>
+        </div>
+        <div class="choice">
+          <h3><button type="button" disabled>Песни</button></h3>
+          <p>Сохраните настройки под названием песни. На следующей репетиции достаточно найти её в библиотеке</p>
+        </div>
+        <div class="choice">
+          <h3><button type="button" disabled>Сеты</button></h3>
+          <p>Расставьте песни в порядке выступления. Когда перейдёте к следующей, метроном подставит её темп и размер</p>
+        </div>
+        <div class="choice">
+          <h3><button type="button" disabled>Секции песни</button></h3>
+          <p>Задайте смены темпа по тактам или импортируйте их из MIDI и Guitar Pro. Чтобы отрепетировать припев, запустите клик прямо с него</p>
+        </div>
+        <div class="choice">
+          <h3><button type="button" disabled>Шпаргалка</button></h3>
+          <p>Прикрепите к песне картинку с ритмом или заметками. Откройте её во время игры, не останавливая клик</p>
+        </div>
+      </div>
+    </section>
+    <section id="install" class="wrap install" aria-labelledby="install-title">
+      <div>
+        <h2 id="install-title">Установка на Android</h2>
+        <p>Android 8.0 и новее, ARM64 или x86-64</p>
+      </div>
+      <p>Готовим APK для публикации. Ссылка на скачивание появится на этой странице</p>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Stage click</a><a href="#top">Наверх ↑</a></footer>
+</body>
+</html>
