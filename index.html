@@ -17,13 +17,44 @@
     worker-src 'self' blob:">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151316">
-  <title>Stage click — метроном для репетиций и сцены</title>
-  <meta name="description" content="Офлайн-метроном для Android. Соберите сет, настройте смены темпа по тактам и прикрепите к песням шпаргалки. Скачать Stage click в формате APK">
+  <title>Stage click — метроном для Android со сменой темпа и сет-листами</title>
+  <meta name="description" content="Скачайте бесплатный метроном для Android. Соберите сет-лист, задайте смены темпа по тактам или импортируйте их из Guitar Pro и MIDI. Работает без интернета.">
   <link rel="canonical" href="https://stageclick.granstel.ru/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Stage click">
+  <meta property="og:url" content="https://stageclick.granstel.ru/">
+  <meta property="og:title" content="Stage click — метроном для Android со сменой темпа и сет-листами">
+  <meta property="og:description" content="Скачайте бесплатный метроном для Android. Соберите сет-лист, задайте смены темпа по тактам или импортируйте их из Guitar Pro и MIDI. Работает без интернета.">
+  <meta property="og:image" content="https://stageclick.granstel.ru/assets/stage-click.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Stage click — метроном для репетиций и сцены на Android">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="yandex-verification" content="3f51f0300e6ac866">
+  <meta name="google-site-verification" content="fyxsn8hS7XRqtxAlNJ__bhVr783SxR2ZSImsPhEv5I8">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stage click",
+    "url": "https://stageclick.granstel.ru/",
+    "description": "Офлайн-метроном с сет-листами, сменами темпа по тактам и шпаргалками для песен.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Android 8.0+",
+    "softwareVersion": "1.0.0",
+    "inLanguage": "ru",
+    "image": "https://stageclick.granstel.ru/assets/icon-512.png",
+    "screenshot": "https://stageclick.granstel.ru/assets/01-metronome.png",
+    "downloadUrl": "https://github.com/granstel/stage-click-page/raw/03dbc6b0418829ed282229fe5142a0d300b0c0da/StageClick-1.0.0.apk",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+  }
+  </script>
   <link rel="preload" href="assets/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=eda82ea4">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="page.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="analytics.js"></script>
+  <script defer src="page.js?v=3"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -38,19 +69,21 @@
     <nav aria-label="Навигация по странице">
       <a href="#features">Возможности</a>
       <a href="#screens">Экраны</a>
+      <a href="#faq">Вопросы</a>
       <a href="#install">Установка</a>
     </nav>
-    <a class="mini" download="StageClick.apk" href="https://github.com/granstel/stage-click-page/raw/refs/heads/apk/StageClick.apk"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Скачать APK</a>
+    <a class="mini" download="StageClick-1.0.0.apk" href="https://github.com/granstel/stage-click-page/raw/03dbc6b0418829ed282229fe5142a0d300b0c0da/StageClick-1.0.0.apk"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Скачать APK</a>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="headline">
       <div class="intro">
         <h1 id="headline">Метроном<br>для репетиций<br><em>и сцены</em></h1>
-        <p>Соберите сет, задайте смены темпа по&nbsp;тактам и держите шпаргалки перед глазами во&nbsp;время игры</p>
+        <p>Соберите сет-лист, задайте смены темпа по&nbsp;тактам и держите шпаргалки перед глазами во&nbsp;время игры</p>
         <div class="actions">
-          <a class="primary" download="StageClick.apk" href="https://github.com/granstel/stage-click-page/raw/refs/heads/apk/StageClick.apk"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Скачать APK</a>
+          <a class="primary" download="StageClick-1.0.0.apk" href="https://github.com/granstel/stage-click-page/raw/03dbc6b0418829ed282229fe5142a0d300b0c0da/StageClick-1.0.0.apk"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Скачать APK</a>
           <a href="#screens" class="explore">Экраны приложения <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
+        <div class="release"><span id="release">Версия 1.0.0 · 10,0 МБ</span> · Бесплатно</div>
         <div class="meta"><svg class="icon" aria-hidden="true"><use href="#android"/></svg> Android 8.0+ <i></i> 64 бита <i></i> Без регистрации</div>
       </div>
       <div class="stage">
@@ -137,13 +170,51 @@
         </div>
       </div>
     </section>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <div>
+        <details>
+          <summary>Можно ли пользоваться метрономом без интернета?</summary>
+          <p>Да. Песни, сет-листы и картинки хранятся на телефоне. Интернет понадобится, чтобы скачать APK. Для репетиций не нужны регистрация и подписка.</p>
+        </details>
+        <details>
+          <summary>Будет ли слышен клик при заблокированном экране?</summary>
+          <p>Да. Запустите метроном и заблокируйте экран или сверните приложение. Поставить клик на паузу можно через системную медиапанель Android.</p>
+        </details>
+        <details>
+          <summary>Как менять темп по ходу песни?</summary>
+          <p>В редакторе песни откройте «Смены темпа». Для каждой секции укажите длину в тактах и темп в BPM. Например, после восьми тактов куплета на 96 BPM метроном сам перейдёт к припеву на 112 BPM.</p>
+          <a href="tempo.html">Как задать смену темпа по тактам <span aria-hidden="true">→</span></a>
+        </details>
+        <details>
+          <summary>Как собрать сет-лист для концерта?</summary>
+          <p>Сохраните темп и размер для каждой песни. В разделе «Сеты» создайте сет и добавьте песни в порядке выступления. При переходе к следующей песне метроном подставит её настройки.</p>
+          <a href="setlist.html">Как подготовить сет-лист <span aria-hidden="true">→</span></a>
+        </details>
+        <details>
+          <summary>Можно ли перенести темп из Guitar Pro или MIDI?</summary>
+          <p>Да. В разделе «Импорт» выберите «Импорт MIDI / Guitar Pro» и откройте файл. Проверьте программу клика и сохраните песню.</p>
+          <a href="import.html">Форматы файлов и проверка импорта <span aria-hidden="true">→</span></a>
+        </details>
+        <details>
+          <summary>Как открыть шпаргалку во время игры?</summary>
+          <p>Прикрепите к сохранённой песне картинку с ритмом или заметками. Нажмите «Шпаргалка», чтобы открыть её на весь экран. Клик продолжит звучать.</p>
+          <a href="sheets.html">Как подготовить барабанную шпаргалку <span aria-hidden="true">→</span></a>
+        </details>
+        <details>
+          <summary>Можно ли заменить звук клика?</summary>
+          <p>Да. В настройках приложения найдите «Свой звук клика», нажмите «Выбрать» и укажите WAV-файл. В настройках звука выберите «Импортированный WAV».</p>
+        </details>
+      </div>
+    </section>
     <section id="install" class="wrap install" aria-labelledby="install-title">
       <div>
         <h2 id="install-title">Установка на Android</h2>
         <p>Android 8.0 и новее, ARM64 или x86-64</p>
+        <p>После установки метроном работает без интернета</p>
       </div>
       <ol>
-        <li><a href="https://github.com/granstel/stage-click-page/raw/refs/heads/apk/StageClick.apk" download="StageClick.apk">Скачайте APK</a> на телефон и откройте файл из загрузок</li>
+        <li><a href="https://github.com/granstel/stage-click-page/raw/03dbc6b0418829ed282229fe5142a0d300b0c0da/StageClick-1.0.0.apk" download="StageClick-1.0.0.apk">Скачайте APK</a> на телефон и откройте файл из загрузок</li>
         <li>Если появится запрос Android, разрешите установку из этого источника</li>
         <li>Нажмите «Установить». После установки разрешение можно отозвать</li>
       </ol>

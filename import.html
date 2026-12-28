@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+    base-uri 'none';
+    form-action 'none';
+    object-src 'none';
+    script-src 'self' https://mc.yandex.ru https://yastatic.net;
+    style-src 'self';
+    font-src 'self';
+    img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.org https://mc.webvisor.com;
+    connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.org https://mc.webvisor.com
+      wss://mc.yandex.ru wss://mc.yandex.com wss://mc.webvisor.org wss://mc.webvisor.com;
+    frame-src blob: https://mc.yandex.ru;
+    worker-src 'self' blob:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151316">
+  <title>Как перенести смены темпа из Guitar Pro и MIDI — Stage click</title>
+  <meta name="description" content="Если темп уже размечен в партитуре, перенесите его в Stage click вместе с изменениями по ходу песни. Перед репетицией сверьте момент первого перехода.">
+  <link rel="canonical" href="https://stageclick.granstel.ru/import.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Stage click">
+  <meta property="og:url" content="https://stageclick.granstel.ru/import.html">
+  <meta property="og:title" content="Как перенести смены темпа из Guitar Pro и MIDI — Stage click">
+  <meta property="og:description" content="Если темп уже размечен в партитуре, перенесите его в Stage click вместе с изменениями по ходу песни. Перед репетицией сверьте момент первого перехода.">
+  <meta property="og:image" content="https://stageclick.granstel.ru/assets/stage-click.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Stage click — метроном для репетиций и сцены на Android">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon-512.png">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="analytics.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo" viewBox="0 0 32 34"><path fill="currentColor" fill-rule="evenodd" d="M10.67 0h10.66l2.65 8.5.5-1.04 3.26 1.59-2.2 4.44L32 34H0L10.67 0Zm3.1 4.25-7.9 25.5h20.26L22.8 19.1l-4.63 8.2-3.24-1.6L21 14.1l-2.84-9.85Z"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg>Stage click</a>
+    <a class="mini" href="index.html#install">Установка</a>
+  </header>
+  <main class="wrap guide">
+    <div>
+      <a class="back" href="index.html#faq">← Частые вопросы</a>
+      <h1>Как перенести смены темпа из Guitar Pro и MIDI</h1>
+      <p class="lead">Если темп уже размечен в партитуре, перенесите его в Stage click вместе с изменениями по ходу песни. Перед репетицией сверьте момент первого перехода.</p>
+      <h2>Подготовьте файл</h2>
+      <p>Сохраните на телефоне MIDI или файл Guitar Pro. Stage click поддерживает .gp из Guitar Pro 7 и 8, а также .gp5 версий 5.00 и 5.10. Для других версий можно экспортировать MIDI из редактора.</p>
+      <h2>Проверьте программу клика</h2>
+      <ol>
+        <li>Откройте «Импорт», нажмите «Импорт MIDI / Guitar Pro» и выберите файл.</li>
+        <li>Проверьте название песни, раскройте «Программа клика» и сравните начальный темп и первую смену с партитурой.</li>
+        <li>Если появился раздел «Порядок тактов с повторами», проверьте, где начинается второй проход. Прочитайте предупреждения и нажмите «Сохранить».</li>
+      </ol>
+      <h2>Если клик расходится с записью</h2>
+      <p>Сначала сравните размер и число тактов вступления. В Guitar Pro синхронизация с фонограммой не переносится. Если вы решите задать ритм вручную, учтите, что при сохранении он заменит импортированные смены темпа.</p>
+      <a class="primary" href="index.html#install">Скачать Stage click для Android</a>
+    </div>
+    <div class="device">
+      <div class="glass">
+        <img src="assets/04-tempo-sections.png" width="1080" height="1920" alt="Программа клика со сменами темпа">
+      </div>
+    </div>
+  </main>
+  <footer class="wrap"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg>Stage click</a><a href="index.html">На главную</a></footer>
+</body>
+</html>

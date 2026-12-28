@@ -204,10 +204,16 @@ em {
 }
 .meta {
   flex-wrap: wrap;
-  margin-top: 20px;
+  margin-top: 6px;
   color: #c8b8b7;
   font-size: 0.875rem;
   gap: 12px;
+}
+.release {
+  margin-top: 18px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 650;
 }
 .meta .icon {
   width: 23px;
@@ -903,5 +909,133 @@ footer .brand svg {
   }
   .dial {
     display: none;
+  }
+}
+
+.faq {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 5%;
+  border-top: 1px solid var(--line);
+  padding: 4.5rem 0;
+}
+.faq details + details {
+  border-top: 1px solid var(--line);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  gap: 1rem;
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  padding: 1.1rem 0;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '';
+  flex: 0 0 1rem;
+  height: 1rem;
+  background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+              linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  color: var(--accent);
+}
+.faq details[open] summary::after {
+  background-size: 100% 2px, 0 0;
+}
+.faq summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.faq summary:hover,
+.faq details[open] summary,
+.faq a,
+.back {
+  color: var(--accent);
+}
+.faq p {
+  max-width: 62ch;
+  margin: 0 1.5rem 1.2rem 0;
+  color: var(--muted);
+}
+.faq a {
+  display: inline-block;
+  margin: 0 0 1.4rem;
+  font-weight: 700;
+}
+.faq a:hover,
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) 1fr;
+  gap: 7%;
+  padding: 4rem 0;
+  overflow: visible;
+  border-bottom: 1px solid var(--line);
+}
+.guide .device {
+  transform: none;
+  align-self: start;
+  justify-self: center;
+  width: min(94%, 19rem);
+  position: sticky;
+  top: 3rem;
+}
+.guide h1 {
+  margin: 1.5rem 0;
+  font-size: clamp(2rem, 4.1vw, 3.65rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.guide h2 {
+  margin: 2rem 0 0.8rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  letter-spacing: -0.035em;
+}
+.guide p,
+.guide li {
+  color: #e5d6cd;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.guide .lead {
+  color: var(--muted);
+  font-size: 1.18rem;
+}
+.guide .primary {
+  margin-top: 2rem;
+  width: fit-content;
+}
+@media (width < 48rem) {
+  .faq,
+  .guide {
+    grid-template-columns: 100%;
+    gap: 1.3rem;
+    padding: 3rem 0;
+  }
+  .faq {
+    margin-top: 2rem;
+  }
+  .guide .device {
+    position: relative;
+    top: auto;
+    margin-top: 1.2rem;
+    width: min(72%, 16rem);
+  }
+  .guide p,
+  .guide li,
+  .faq p {
+    font-size: 1rem;
+  }
+  .guide .lead {
+    font-size: 1.08rem;
   }
 }
