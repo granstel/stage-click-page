@@ -204,16 +204,10 @@ em {
 }
 .meta {
   flex-wrap: wrap;
-  margin-top: 6px;
+  margin-top: 20px;
   color: #c8b8b7;
   font-size: 0.875rem;
   gap: 12px;
-}
-.release {
-  margin-top: 18px;
-  color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 650;
 }
 .meta .icon {
   width: 23px;
@@ -852,6 +846,14 @@ footer .brand svg {
   }
   .meta {
     gap: 7px;
+  }
+}
+@media (max-width: 22rem) {
+  .meta {
+    gap: 6px;
+  }
+  .meta .icon {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
