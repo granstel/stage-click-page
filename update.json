@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "packageName": "app.stage.click",
+  "versionCode": 1001000,
+  "versionName": "1.1.0",
+  "changes": [],
+  "sizeBytes": 5829933,
+  "sha256": "5a2dac7c566a3846d316f581dc6c6571686edf5283a6d622a6114ff08847bfb0",
+  "apkUrl": "https://github.com/granstel/stage-click-page/raw/03dfe82220214b3cd3fcb1881bb0d8a0704fe2dc/StageClick-1.1.0.apk"
+}
